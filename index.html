@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعة كلمات اللغة الإنجليزية الطبية (الوحدات 4 - 6)</title>
+  <style>
+    :root {
+      --bg-1: #070d1a;
+      --bg-2: #0f172a;
+      --panel: rgba(19, 29, 49, 0.88);
+      --panel-2: rgba(12, 19, 34, 0.92);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #22c55e;
+      --review: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(129, 140, 248, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(34, 197, 94, 0.10), transparent 48%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(10, 17, 32, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      background: linear-gradient(90deg, #e0f2fe, #38bdf8, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.84);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    button:hover { border-color: rgba(56, 189, 248, 0.65); transform: translateY(-1px); }
+    button:active { transform: translateY(0) scale(0.98); }
+
+    button.primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #051120;
+      border-color: transparent;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.25);
+    }
+
+    button.ok {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+    }
+
+    button.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+    }
+
+    button.danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 22px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.85;
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .lead strong { color: #f8fafc; }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 26px; font-weight: 800; color: #ffffff; }
+    .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .actions-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .actions-two button {
+      padding: 15px 14px;
+      font-size: 16px;
+      font-weight: 800;
+      border-radius: 16px;
+      line-height: 1.35;
+    }
+
+    .quiz-cta {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 16px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(148, 163, 184, 0.16);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.25s ease;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .slide-card {
+      background: linear-gradient(155deg, rgba(30, 41, 59, 0.95), rgba(11, 18, 34, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 24px;
+      min-height: 360px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .pos-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: #c7d2fe;
+      background: rgba(129, 140, 248, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      padding: 5px 13px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .icon-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .icon-box svg { width: 44px; height: 44px; }
+
+    .word-title {
+      font-size: 40px;
+      font-weight: 800;
+      color: #ffffff;
+      direction: ltr;
+      word-break: break-word;
+    }
+
+    .meaning-box {
+      display: none;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: right;
+    }
+
+    .meaning-ar { font-size: 22px; font-weight: 800; color: #86efac; }
+    .example-en { margin-top: 8px; font-size: 16px; font-style: italic; color: #bae6fd; direction: ltr; text-align: left; }
+    .example-ar { margin-top: 4px; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.5; }
+    .slide-card.revealed .meaning-box { display: block; }
+    .slide-card.revealed .tap-note { display: none; }
+    .tap-note { font-size: 12px; color: var(--muted); }
+
+    .slide-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .review-list { display: grid; gap: 10px; }
+    .review-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .review-ex { font-style: italic; color: #93c5fd; font-size: 13px; direction: ltr; text-align: left; margin-top: 4px; }
+
+    .quiz-options { display: grid; gap: 10px; margin-top: 16px; }
+    .quiz-opt { text-align: right; padding: 14px 16px; font-size: 15px; border-radius: 14px; background: var(--panel-2); }
+    .quiz-opt.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--ok); color: #bbf7d0; }
+    .quiz-opt.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fecaca; }
+
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 16px 16px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(10, 17, 32, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .motivation { font-size: 14px; font-weight: 800; color: #fde68a; }
+    .footer-sub { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Vocab 448 · صحي</div>
+    <div class="nav-group">
+      <button id="homeBtn" class="primary">الصفحة الرئيسية</button>
+      <button id="reviewTabBtn">كلمات المراجعة (<span id="reviewCount">0</span>)</button>
+      <button id="quizTabBtn">كويز 25 كلمة</button>
+      <button id="orderBtn">ترتيب الملف</button>
+      <button id="shuffleBtn">عشوائي</button>
+      <button id="resetAllBtn" class="danger">إعادة ضبط</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="panel">
+      <div class="hero-badge">✨ مراجعة الكلمات الصحية (الوحدات 4 - 6)</div>
+      <h1>مراجعة مفردات اللغة الإنجليزية الطبية</h1>
+      <p class="subtitle">قائمة فل مارك · Medicine Level (B and C) · الوحدات 4 - 6</p>
+      <p class="lead">
+        اختر طريقة المذاكرة اللي تناسبك، أو ادخل على <strong>كلمات المراجعة</strong> لتثبيت الكلمات الصعبة، أو جرّب <strong>كويز 25 كلمة عشوائي بدون تكرار</strong>. أثناء المذاكرة اضغط على الشريحة لإظهار المعنى والمثال المائل، أو اسحبها: <strong>يمين = متقن</strong>، <strong>يسار = يحتاج مراجعة</strong>.
+      </p>
+
+      <div class="mini-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="totalCount">122</div>
+          <div class="stat-label">إجمالي الكلمات</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#86efac;" id="masteredCount">0</div>
+          <div class="stat-label">متقن</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" style="color:#fde68a;" id="reviewStatCount">0</div>
+          <div class="stat-label">يحتاج مراجعة</div>
+        </div>
+      </div>
+
+      <div class="actions-two">
+        <button id="startOrdered" class="primary">البدء بترتيب الملف ←</button>
+        <button id="startRandom">البدء عشوائياً</button>
+      </div>
+      <button id="startQuizBtn" class="ok quiz-cta">✨ بدء كويز 25 كلمة (عشوائي بدون تكرار)</button>
+    </section>
+
+    <section id="deckScreen" class="hidden">
+      <div class="stats-row">
+        <span id="progressText">شريحة 1 من 122</span>
+        <span id="statusText">غير مصنّف</span>
+      </div>
+      <div class="progress-bar-wrap"><div id="deckProgressBar" class="progress-bar-fill"></div></div>
+
+      <div id="slideCard" class="slide-card">
+        <span id="posBadge" class="pos-badge">noun</span>
+        <div id="iconBox" class="icon-box"></div>
+        <div id="wordTitle" class="word-title"></div>
+        <div class="tap-note">اضغط على الشريحة لإظهار المعنى والمثال المائل</div>
+        <div id="meaningBox" class="meaning-box">
+          <div id="meaningAr" class="meaning-ar"></div>
+          <div id="exampleEn" class="example-en"></div>
+          <div id="exampleAr" class="example-ar"></div>
+        </div>
+      </div>
+
+      <div class="slide-nav">
+        <button id="prevSlideBtn">→ السابقة</button>
+        <button id="fullscreenBtn">ملء الشاشة</button>
+        <button id="nextSlideBtn" class="primary">التالية ←</button>
+      </div>
+
+      <div class="actions-two" style="margin-top:12px;">
+        <button id="masteredBtn" class="ok">متقن</button>
+        <button id="needsReviewBtn" class="warn">يحتاج مراجعة</button>
+      </div>
+    </section>
+
+    <section id="reviewScreen" class="panel hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <h2 style="margin:0;">كلمات المراجعة</h2>
+        <button id="practiceReviewBtn" class="primary">مذاكرة هذه الكلمات</button>
+      </div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <section id="quizScreen" class="panel hidden">
+      <div class="stats-row">
+        <span id="quizProgress">سؤال 1 من 25</span>
+        <span id="quizScore">النتيجة: 0</span>
+      </div>
+      <div class="progress-bar-wrap"><div id="quizProgressBar" class="progress-bar-fill"></div></div>
+      <div id="quizBody">
+        <div style="text-align:center; padding:8px 0;">
+          <div id="quizWord" class="word-title"></div>
+          <div style="margin-top:8px;"><span id="quizPos" class="pos-badge"></span></div>
+        </div>
+        <div id="quizOptions" class="quiz-options"></div>
+        <div style="margin-top:16px; display:flex; justify-content:space-between; gap:10px;">
+          <button id="quizRestartBtn">كويز جديد</button>
+          <button id="quizNextBtn" class="primary hidden">السؤال التالي</button>
+        </div>
+      </div>
+      <div id="quizResult" class="hidden" style="text-align:center; padding:20px 0;">
+        <h2 id="quizResultTitle"></h2>
+        <p id="quizResultSub" style="color:var(--muted);"></p>
+        <div class="actions-two">
+          <button id="quizAgainBtn" class="primary">إعادة الكويز</button>
+          <button id="quizBackHomeBtn">العودة للرئيسية</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="motivation">✨ كل كلمة تحفظها اليوم تقرّبك خطوة من الفل مارك — بالتوفيق!</div>
+    <div class="footer-sub">مفردات اللغة الإنجليزية الطبية (صحي) · الوحدات 4 - 6</div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "vocab_448_health_units_4_6_v3";
+
+    const SVG_ICONS = {
+      med: `<svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4"/><path d="M10 10h4"/></svg>`,
+      tech: `<svg viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>`,
+      bio: `<svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg>`
+    };
+
+    const WORDS = [
+      { front: "abnormal", pos: "adjective", icon: "med", back: "غير طبيعي", exEn: "The blood test showed some abnormal results." },
+      { front: "access", pos: "verb / noun", icon: "tech", back: "الوصول / يصل إلى", exEn: "Doctors can access patient files on their computers." },
+      { front: "administration", pos: "noun", icon: "tech", back: "الإدارة / الأعمال الإدارية", exEn: "The hospital uses computers for office administration." },
+      { front: "adverse", pos: "adjective", icon: "med", back: "ضار (سلبي)", exEn: "This new medicine has very few adverse effects." },
+      { front: "AI", pos: "noun", icon: "tech", back: "الذكاء الاصطناعي", exEn: "AI helps doctors find diseases in medical scans." },
+      { front: "anaesthetic", pos: "noun / adjective", icon: "med", back: "مخدر", exEn: "The dentist gave me an anaesthetic before pulling the tooth." },
+      { front: "analgesic", pos: "noun / adjective", icon: "med", back: "مسكن الألم", exEn: "She took a mild analgesic for her headache." },
+      { front: "analyze", pos: "verb", icon: "bio", back: "يحلل", exEn: "Scientists analyze data to understand how diseases spread." },
+      { front: "antiviral", pos: "adjective / noun", icon: "med", back: "مضاد للفيروسات", exEn: "The doctor prescribed an antiviral drug for the infection." },
+      { front: "autonomic", pos: "adjective", icon: "bio", back: "الذاتي / اللاإرادي", exEn: "The autonomic nervous system controls your heart rate." },
+      { front: "automation", pos: "noun", icon: "tech", back: "الأتمتة (التشغيل الآلي)", exEn: "Automation makes testing blood samples much faster." },
+      { front: "back up", pos: "verb", icon: "tech", back: "يأخذ نسخة احتياطية", exEn: "You should back up your important files every week." },
+      { front: "backup", pos: "noun", icon: "tech", back: "نسخة احتياطية", exEn: "I always keep a backup of my university work on a USB drive." },
+      { front: "bacteria", pos: "noun", icon: "bio", back: "بكتيريا", exEn: "Antibiotics are used to kill harmful bacteria." },
+      { front: "bookmarks", pos: "noun", icon: "tech", back: "الإشارات المرجعية", exEn: "I saved the medical website in my browser bookmarks." },
+      { front: "capture", pos: "verb", icon: "tech", back: "يلتقط (يسجل)", exEn: "Digital sensors capture clear images of the bones." },
+      { front: "cardiac", pos: "adjective", icon: "med", back: "قلبي", exEn: "He went to the hospital because of a cardiac problem." },
+      { front: "cell", pos: "noun", icon: "bio", back: "خلية", exEn: "Every living thing is made of tiny cells." },
+      { front: "characteristic", pos: "noun", icon: "bio", back: "خاصية (سمة)", exEn: "A high fever is a common characteristic of the flu." },
+      { front: "chromosome", pos: "noun", icon: "bio", back: "كروموسوم (صبغي)", exEn: "Each human cell normally contains 46 chromosomes." },
+      { front: "communicable", pos: "adjective", icon: "med", back: "معدٍ (ينتقل)", exEn: "Flu is a communicable disease that spreads easily in winter." },
+      { front: "congenital", pos: "adjective", icon: "med", back: "خلقي منذ الولادة", exEn: "The baby was born with a congenital heart condition." },
+      { front: "contagious", pos: "adjective", icon: "med", back: "مُعدٍ (بالتلامس)", exEn: "Stay home from school because chickenpox is very contagious." },
+      { front: "contaminant", pos: "noun", icon: "bio", back: "ملوث", exEn: "The cell membrane stops dangerous contaminants from entering." },
+      { front: "data", pos: "noun", icon: "tech", back: "البيانات", exEn: "The nurse entered the patient's data into the computer." },
+      { front: "data processing", pos: "noun", icon: "tech", back: "معالجة البيانات", exEn: "Hospitals use computers for fast data processing of bills." },
+      { front: "data sharing", pos: "noun", icon: "tech", back: "مشاركة البيانات", exEn: "Data sharing between clinics helps doctors treat patients better." },
+      { front: "database", pos: "noun", icon: "tech", back: "قاعدة بيانات", exEn: "Students use this online database to find medical research." },
+      { front: "decline", pos: "verb / noun", icon: "med", back: "ينخفض / انخفاض", exEn: "The number of sick patients began to decline after vaccination." },
+      { front: "decrease", pos: "verb / noun", icon: "med", back: "يقل / نقص", exEn: "Exercise can decrease your risk of heart disease." },
+      { front: "degenerative", pos: "adjective", icon: "med", back: "تنكسي", exEn: "Alzheimer's is a degenerative disease that affects memory." },
+      { front: "demographics", pos: "noun", icon: "bio", back: "البيانات السكانية", exEn: "The report studied the age and gender demographics of patients." },
+      { front: "developed / developing world", pos: "phrase", icon: "med", back: "الدول المتقدمة / الدول النامية", exEn: "Clean water is still a major challenge in the developing world." },
+      { front: "diagnosis", pos: "noun", icon: "med", back: "التشخيص", exEn: "An early diagnosis helps patients recover much faster." },
+      { front: "digital image", pos: "noun", icon: "tech", back: "صورة رقمية", exEn: "The doctor examined the digital image of my broken arm." },
+      { front: "discomfort", pos: "noun", icon: "med", back: "انزعاج / ألم خفيف", exEn: "You may feel slight discomfort after the injection." },
+      { front: "disease", pos: "noun", icon: "med", back: "مرض", exEn: "Healthy eating helps prevent many serious diseases." },
+      { front: "DNA", pos: "noun", icon: "bio", back: "الحمض النووي", exEn: "Every person has unique DNA inside their cells." },
+      { front: "DNA sequencing", pos: "noun", icon: "bio", back: "تحديد تسلسل الحمض النووي", exEn: "Modern computers make DNA sequencing fast and affordable." },
+      { front: "document", pos: "noun / verb", icon: "tech", back: "مستند", exEn: "Please save your report as a text document." },
+      { front: "drop", pos: "verb / noun", icon: "med", back: "يهبط / هبوط", exEn: "His body temperature started to drop after taking the pill." },
+      { front: "environmental", pos: "adjective", icon: "bio", back: "بيئي", exEn: "Dirty air is an environmental factor that harms the lungs." },
+      { front: "eRx", pos: "noun", icon: "tech", back: "الوصفة الإلكترونية", exEn: "The doctor sent my eRx directly to the local pharmacy." },
+      { front: "gradual", pos: "adjective", icon: "med", back: "تدريجي", exEn: "She made a gradual recovery over several weeks." },
+      { front: "growth", pos: "noun", icon: "bio", back: "نمو (زيادة)", exEn: "The chart shows a steady growth in hospital admissions." },
+      { front: "hereditary", pos: "adjective", icon: "bio", back: "وراثي", exEn: "Some eye problems are hereditary and run in families." },
+      { front: "hyperlink", pos: "noun", icon: "tech", back: "رابط تشعبي", exEn: "Click the blue hyperlink to open the medical study." },
+      { front: "ICD", pos: "noun", icon: "tech", back: "التصنيف الدولي للأمراض", exEn: "Hospitals use ICD codes to record every patient's illness." },
+      { front: "identify", pos: "verb", icon: "med", back: "يحدد / يتعرف على", exEn: "Lab tests helped doctors identify the exact virus." },
+      { front: "incidence", pos: "noun", icon: "med", back: "معدل الإصابة (الحالات الجديدة)", exEn: "The incidence of flu increases during the cold months." },
+      { front: "increase", pos: "verb / noun", icon: "med", back: "يزيد / زيادة", exEn: "Stress can increase your blood pressure." },
+      { front: "infection", pos: "noun", icon: "med", back: "عدوى", exEn: "Clean the cut well so you do not get an infection." },
+      { front: "infectious", pos: "adjective", icon: "med", back: "معدٍ", exEn: "Viruses and bacteria cause many infectious illnesses." },
+      { front: "inflammatory", pos: "adjective", icon: "med", back: "التهابي", exEn: "Arthritis is a painful inflammatory condition of the joints." },
+      { front: "interview", pos: "noun", icon: "med", back: "مقابلة", exEn: "The researcher did a short interview with each patient." },
+      { front: "keyword", pos: "noun", icon: "tech", back: "كلمة مفتاحية", exEn: "Type a specific keyword to search the medical library." },
+      { front: "lipid", pos: "noun", icon: "bio", back: "ليبيد (دهون)", exEn: "Lipids are important fats that help build cell walls." },
+      { front: "log in / log on", pos: "verb", icon: "tech", back: "يسجل الدخول", exEn: "Students must log in to see their online exam grades." },
+      { front: "log off", pos: "verb", icon: "tech", back: "يسجل الخروج", exEn: "Always log off when you finish using a public computer." },
+      { front: "maternal disease", pos: "noun", icon: "med", back: "أمراض الأمومة", exEn: "Regular checkups help prevent serious maternal disease." },
+      { front: "mechanism (chemical)", pos: "noun", icon: "bio", back: "آلية (كيميائية)", exEn: "Scientists study the chemical mechanism of how drugs work." },
+      { front: "medical informatics", pos: "noun", icon: "tech", back: "المعلوماتية الطبية", exEn: "Medical informatics improves how hospitals store patient information." },
+      { front: "membrane", pos: "noun", icon: "bio", back: "غشاء", exEn: "The cell membrane protects the inside of the cell." },
+      { front: "MeSH", pos: "noun", icon: "tech", back: "عناوين الموضوعات الطبية", exEn: "Use MeSH terms to find better articles on PubMed." },
+      { front: "metabolic", pos: "adjective", icon: "bio", back: "أيضي", exEn: "Diabetes is a common metabolic disorder." },
+      { front: "molecular", pos: "adjective", icon: "bio", back: "جزيئي", exEn: "Researchers study diseases at the molecular level." },
+      { front: "mortality", pos: "noun", icon: "med", back: "الوفيات (معدل الوفيات)", exEn: "Better medicine has reduced infant mortality around the world." },
+      { front: "neoplastic", pos: "adjective", icon: "med", back: "ورمي", exEn: "Doctors tested the tissue for any neoplastic growth." },
+      { front: "NIH", pos: "noun", icon: "med", back: "المعاهد الوطنية للصحة", exEn: "The NIH funds thousands of medical research projects every year." },
+      { front: "NLM", pos: "noun", icon: "tech", back: "المكتبة الوطنية للطب", exEn: "The NLM manages the world's largest medical library." },
+      { front: "non-communicable", pos: "adjective", icon: "med", back: "غير معدٍ", exEn: "Heart disease is a non-communicable illness." },
+      { front: "non-contagious", pos: "adjective", icon: "med", back: "لا ينتقل بالتلامس", exEn: "Asthma is non-contagious, so you cannot catch it from others." },
+      { front: "nucleus", pos: "noun", icon: "bio", back: "نواة (الخلية)", exEn: "The nucleus is the control center of a living cell." },
+      { front: "PACS", pos: "noun", icon: "tech", back: "نظام أرشفة الصور الطبية ونقلها", exEn: "With PACS, doctors can view X-rays on any hospital screen." },
+      { front: "parasitic", pos: "adjective", icon: "med", back: "طفيلي", exEn: "Malaria is a dangerous parasitic disease spread by mosquitoes." },
+      { front: "password", pos: "noun", icon: "tech", back: "كلمة المرور", exEn: "Choose a strong password to keep your account safe." },
+      { front: "patient records", pos: "noun", icon: "tech", back: "سجلات المرضى", exEn: "Nurses update patient records after every medical visit." },
+      { front: "PDF", pos: "noun", icon: "tech", back: "ملف PDF", exEn: "Please download the study guide as a PDF file." },
+      { front: "perinatal", pos: "adjective", icon: "med", back: "حول الولادة", exEn: "Good perinatal care keeps both mothers and newborns healthy." },
+      { front: "personalized medicine", pos: "noun", icon: "med", back: "الطب الشخصي", exEn: "Personalized medicine chooses the best drug for each patient's genes." },
+      { front: "pessimistic", pos: "adjective", icon: "med", back: "متشائم", exEn: "The pessimistic report predicted more flu cases next winter." },
+      { front: "pharmacology", pos: "noun", icon: "med", back: "علم الأدوية", exEn: "Medical students study pharmacology to learn how drugs affect the body." },
+      { front: "population group", pos: "noun", icon: "bio", back: "فئة سكانية", exEn: "Elderly people are a vulnerable population group during heatwaves." },
+      { front: "prevalence", pos: "noun", icon: "med", back: "معدل الانتشار", exEn: "The prevalence of diabetes is growing in many countries." },
+      { front: "prevent", pos: "verb", icon: "med", back: "يمنع / يقي من", exEn: "Washing your hands regularly helps prevent illness." },
+      { front: "primary research", pos: "noun", icon: "bio", back: "البحث الأولي", exEn: "Asking patients questions directly is a form of primary research." },
+      { front: "prognosis", pos: "noun", icon: "med", back: "توقع سير المرض", exEn: "The doctor said the patient has a very good prognosis." },
+      { front: "projection", pos: "noun", icon: "bio", back: "توقع / إسقاط مستقبلي", exEn: "Health projections show we will need more nurses in the future." },
+      { front: "protein", pos: "noun", icon: "bio", back: "بروتين", exEn: "Your body needs protein to build and repair muscles." },
+      { front: "qualitative research", pos: "noun", icon: "bio", back: "البحث النوعي", exEn: "Qualitative research focuses on patients' personal feelings and experiences." },
+      { front: "quantitative research", pos: "noun", icon: "bio", back: "البحث الكمي", exEn: "Quantitative research uses numbers and statistics to test ideas." },
+      { front: "questionnaire", pos: "noun", icon: "bio", back: "استبانة", exEn: "Please fill out this short questionnaire about your diet." },
+      { front: "relieve", pos: "verb", icon: "med", back: "يخفف", exEn: "A warm bath can help relieve sore muscles." },
+      { front: "respiratory disorder", pos: "noun", icon: "med", back: "اضطراب تنفسي", exEn: "Asthma is a common respiratory disorder that makes breathing hard." },
+      { front: "rise", pos: "verb / noun", icon: "med", back: "يرتفع / ارتفاع", exEn: "Hospital visits usually rise during the allergy season." },
+      { front: "sample", pos: "noun", icon: "bio", back: "عينة", exEn: "The study tested a sample of 300 hospital patients." },
+      { front: "scenario", pos: "noun", icon: "med", back: "سيناريو (احتمال مستقبلي)", exEn: "Doctors prepared for the worst scenario during the outbreak." },
+      { front: "search", pos: "verb / noun", icon: "tech", back: "بحث / يبحث", exEn: "I need to search online for recent heart research." },
+      { front: "search engine", pos: "noun", icon: "tech", back: "محرك بحث", exEn: "Google is the most widely used search engine in the world." },
+      { front: "search operator", pos: "noun", icon: "tech", back: "معامل البحث", exEn: "Use the search operator AND to narrow your online results." },
+      { front: "secondary research", pos: "noun", icon: "bio", back: "البحث الثانوي", exEn: "Reading published books and articles is called secondary research." },
+      { front: "sensor", pos: "noun", icon: "tech", back: "جهاز استشعار (حساس)", exEn: "The smartwatch has a sensor that checks your pulse." },
+      { front: "separation", pos: "noun", icon: "bio", back: "انفصال", exEn: "Cell division involves the separation of chromosomes." },
+      { front: "software", pos: "noun", icon: "tech", back: "البرمجيات", exEn: "The clinic installed new software to manage appointments." },
+      { front: "soothing", pos: "adjective", icon: "med", back: "مهدئ / ملطف", exEn: "Honey and warm tea have a soothing effect on a sore throat." },
+      { front: "statistical", pos: "adjective", icon: "bio", back: "إحصائي", exEn: "The researchers found a clear statistical link between smoking and cancer." },
+      { front: "statistics", pos: "noun", icon: "bio", back: "الإحصاءات", exEn: "Health statistics show that people are living longer today." },
+      { front: "steadily", pos: "adverb", icon: "med", back: "باطراد (بثبات)", exEn: "The patient's health improved steadily after the operation." },
+      { front: "substance", pos: "noun", icon: "bio", back: "مادة", exEn: "Water is an essential substance for all living things." },
+      { front: "sync", pos: "verb", icon: "tech", back: "يزامن", exEn: "You can sync your phone calendar with your laptop." },
+      { front: "telemedicine", pos: "noun", icon: "tech", back: "الطب عن بعد", exEn: "Telemedicine lets patients talk to doctors by video call." },
+      { front: "therapeutic", pos: "adjective", icon: "med", back: "علاجي", exEn: "Swimming is a great therapeutic exercise for back pain." },
+      { front: "toxic", pos: "adjective", icon: "med", back: "سام", exEn: "Keep toxic cleaning products away from young children." },
+      { front: "toxicology", pos: "noun", icon: "med", back: "علم السموم", exEn: "Toxicology tests check if a person has been poisoned." },
+      { front: "transmission", pos: "noun", icon: "med", back: "انتقال (العدوى)", exEn: "Wearing a mask reduces the transmission of airborne viruses." },
+      { front: "treatment", pos: "noun", icon: "med", back: "علاج", exEn: "Rest and fluids are the best treatment for a common cold." },
+      { front: "URL", pos: "noun", icon: "tech", back: "عنوان صفحة الإنترنت (الرابط)", exEn: "Type the website URL into the address bar at the top." },
+      { front: "username", pos: "noun", icon: "tech", back: "اسم المستخدم", exEn: "Enter your student username to open your university email." },
+      { front: "variation", pos: "noun", icon: "bio", back: "تفاوت (اختلاف)", exEn: "There is a wide variation in diet across different countries." },
+      { front: "virus", pos: "noun", icon: "bio", back: "فيروس", exEn: "A common cold is caused by a mild virus." },
+      { front: "VLE", pos: "noun", icon: "tech", back: "بيئة التعلم الافتراضية", exEn: "Our teacher uploads all lecture slides to the university VLE." },
+      { front: "webpage", pos: "noun", icon: "tech", back: "صفحة إنترنت", exEn: "This webpage explains the symptoms of seasonal allergies." }
+    ];
+
+    const EXAMPLE_AR = {
+  "abnormal": "أظهر تحليل الدم بعض النتائج غير الطبيعية.",
+  "access": "يمكن للأطباء الوصول إلى ملفات المرضى على حواسيبهم.",
+  "administration": "يستخدم المستشفى الحواسيب للأعمال الإدارية المكتبية.",
+  "adverse": "لهذا الدواء الجديد آثار ضارة قليلة جداً.",
+  "AI": "يساعد الذكاء الاصطناعي الأطباء في اكتشاف الأمراض في الفحوصات الطبية.",
+  "anaesthetic": "أعطاني طبيب الأسنان مخدراً قبل خلع السن.",
+  "analgesic": "تناولت مسكناً خفيفاً لصداعها.",
+  "analyze": "يحلل العلماء البيانات لفهم كيفية انتشار الأمراض.",
+  "antiviral": "وصف الطبيب دواءً مضاداً للفيروسات للعدوى.",
+  "autonomic": "يتحكم الجهاز العصبي اللاإرادي في معدل ضربات قلبك.",
+  "automation": "الأتمتة تجعل فحص عينات الدم أسرع بكثير.",
+  "back up": "يجب أن تأخذ نسخة احتياطية من ملفاتك المهمة كل أسبوع.",
+  "backup": "أحتفظ دائماً بنسخة احتياطية من أعمالي الجامعية على ذاكرة USB.",
+  "bacteria": "تُستخدم المضادات الحيوية لقتل البكتيريا الضارة.",
+  "bookmarks": "حفظت الموقع الطبي في إشارات المتصفح المرجعية.",
+  "capture": "تلتقط الحساسات الرقمية صوراً واضحة للعظام.",
+  "cardiac": "ذهب إلى المستشفى بسبب مشكلة قلبية.",
+  "cell": "كل كائن حي يتكون من خلايا دقيقة.",
+  "characteristic": "الحمى المرتفعة سمة شائعة للإنفلونزا.",
+  "chromosome": "تحتوي كل خلية بشرية طبيعية على 46 كروموسوماً.",
+  "communicable": "الإنفلونزا مرض معدٍ ينتشر بسهولة في الشتاء.",
+  "congenital": "وُلد الطفل بحالة قلبية خلقية منذ الولادة.",
+  "contagious": "ابقَ في المنزل لأن الجدري المائي شديد العدوى بالتلامس.",
+  "contaminant": "يمنع غشاء الخلية دخول الملوثات الخطيرة.",
+  "data": "أدخلت الممرضة بيانات المريض في الحاسوب.",
+  "data processing": "تستخدم المستشفيات الحواسيب للمعالجة السريعة لبيانات الفواتير.",
+  "data sharing": "مشاركة البيانات بين العيادات تساعد الأطباء على علاج المرضى بشكل أفضل.",
+  "database": "يستخدم الطلاب قاعدة البيانات هذه للبحث عن الدراسات الطبية.",
+  "decline": "بدأ عدد المرضى في الانخفاض بعد التطعيم.",
+  "decrease": "يمكن للتمارين الرياضية أن تقلل من خطر إصابتك بأمراض القلب.",
+  "degenerative": "الزهايمر مرض تنكسي يؤثر على الذاكرة.",
+  "demographics": "درست التقارير البيانات السكانية للعمر والجنس لدى المرضى.",
+  "developed / developing world": "لا يزال الماء النظيف تحدياً كبيراً في الدول النامية.",
+  "diagnosis": "التشخيص المبكر يساعد المرضى على التعافي بشكل أسرع بكثير.",
+  "digital image": "فحص الطبيب الصورة الرقمية لذراعي المكسورة.",
+  "discomfort": "قد تشعر بانزعاج خفيف بعد الحقنة.",
+  "disease": "الأكل الصحي يساعد في الوقاية من العديد من الأمراض الخطيرة.",
+  "DNA": "يمتلك كل شخص حمضاً نووياً فريداً داخل خلاياه.",
+  "DNA sequencing": "تجعل الحواسيب الحديثة تحديد تسلسل الحمض النووي سريعاً ومعقول التكلفة.",
+  "document": "يرجى حفظ تقريرك كمستند نصي.",
+  "drop": "بدأت درجة حرارة جسمه في الهبوط بعد تناول الحبة.",
+  "environmental": "الهواء الملوث عامل بيئي يضر بالرئتين.",
+  "eRx": "أرسل الطبيب وصفتي الإلكترونية مباشرة إلى الصيدلية المحلية.",
+  "gradual": "حققت تعافياً تدريجياً على مدى عدة أسابيع.",
+  "growth": "يُظهر الرسم البياني نمواً ثابتاً في حالات التنويم بالمستشفى.",
+  "hereditary": "بعض مشاكل العيون وراثية وتنتقل في العائلات.",
+  "hyperlink": "اضغط على الرابط التشعبي الأزرق لفتح الدراسة الطبية.",
+  "ICD": "تستخدم المستشفيات رموز التصنيف الدولي للأمراض لتسجيل مرض كل مريض.",
+  "identify": "ساعدت الفحوصات المخبرية الأطباء في تحديد الفيروس بالضبط.",
+  "incidence": "يزداد معدل الإصابة بالإنفلونزا خلال الأشهر الباردة.",
+  "increase": "يمكن للتوتر أن يزيد من ضغط دمك.",
+  "infection": "نظّف الجرح جيداً حتى لا تُصاب بعدوى.",
+  "infectious": "تسبب الفيروسات والبكتيريا العديد من الأمراض المعدية.",
+  "inflammatory": "التهاب المفاصل حالة التهابية مؤلمة في المفاصل.",
+  "interview": "أجرى الباحث مقابلة قصيرة مع كل مريض.",
+  "keyword": "اكتب كلمة مفتاحية محددة للبحث في المكتبة الطبية.",
+  "lipid": "الليبيدات دهون مهمة تساعد في بناء جدران الخلايا.",
+  "log in / log on": "يجب على الطلاب تسجيل الدخول لرؤية درجات اختباراتهم عبر الإنترنت.",
+  "log off": "قم دائماً بتسجيل الخروج عند الانتهاء من استخدام حاسوب عام.",
+  "maternal disease": "تساعد الفحوصات المنتظمة في الوقاية من أمراض الأمومة الخطيرة.",
+  "mechanism (chemical)": "يدرس العلماء الآلية الكيميائية لكيفية عمل الأدوية.",
+  "medical informatics": "تحسّن المعلوماتية الطبية طريقة تخزين المستشفيات لبيانات المرضى.",
+  "membrane": "يحمي غشاء الخلية الجزء الداخلي منها.",
+  "MeSH": "استخدم مصطلحات MeSH للعثور على مقالات أفضل في PubMed.",
+  "metabolic": "السكري اضطراب أيضي شائع.",
+  "molecular": "يدرس الباحثون الأمراض على المستوى الجزيئي.",
+  "mortality": "أدى تطور الطب إلى تقليل معدل وفيات الرضع حول العالم.",
+  "neoplastic": "فحص الأطباء الأنسجة للتأكد من عدم وجود نمو ورمي.",
+  "NIH": "تمول المعاهد الوطنية للصحة آلاف المشاريع البحثية الطبية كل عام.",
+  "NLM": "تدير المكتبة الوطنية للطب أكبر مكتبة طبية في العالم.",
+  "non-communicable": "أمراض القلب أمراض غير معدية.",
+  "non-contagious": "الربو لا ينتقل بالتلامس، لذا لا يمكنك التقاطه من الآخرين.",
+  "nucleus": "النواة هي مركز التحكم في الخلية الحية.",
+  "PACS": "بفضل نظام PACS يمكن للأطباء عرض صور الأشعة على أي شاشة في المستشفى.",
+  "parasitic": "الملاريا مرض طفيلي خطير ينتقل عبر البعوض.",
+  "password": "اختر كلمة مرور قوية للحفاظ على أمان حسابك.",
+  "patient records": "تحدّث الممرضات سجلات المرضى بعد كل زيارة طبية.",
+  "PDF": "يرجى تحميل دليل المذاكرة كملف PDF.",
+  "perinatal": "تحافظ الرعاية الجيدة حول الولادة على صحة الأمهات والمواليد.",
+  "personalized medicine": "يختار الطب الشخصي أفضل دواء لجينات كل مريض.",
+  "pessimistic": "توقّع التقرير المتشائم المزيد من حالات الإنفلونزا في الشتاء القادم.",
+  "pharmacology": "يدرس طلاب الطب علم الأدوية لمعرفة كيفية تأثير الأدوية على الجسم.",
+  "population group": "كبار السن فئة سكانية ضعيفة خلال موجات الحر.",
+  "prevalence": "يزداد معدل انتشار السكري في العديد من الدول.",
+  "prevent": "غسل اليدين بانتظام يساعد في الوقاية من الأمراض.",
+  "primary research": "طرح الأسئلة على المرضى مباشرة هو شكل من أشكال البحث الأولي.",
+  "prognosis": "قال الطبيب إن توقع سير المرض لدى المريض جيد جداً.",
+  "projection": "تُظهر التوقعات الصحية أننا سنحتاج إلى ممرضات أكثر في المستقبل.",
+  "protein": "يحتاج جسمك إلى البروتين لبناء العضلات وإصلاحها.",
+  "qualitative research": "يركز البحث النوعي على المشاعر والتجارب الشخصية للمرضى.",
+  "quantitative research": "يستخدم البحث الكمي الأرقام والإحصاءات لاختبار الأفكار.",
+  "questionnaire": "يرجى تعبئة هذه الاستبانة القصيرة حول نظامك الغذائي.",
+  "relieve": "يمكن للحمام الدافئ أن يساعد في تخفيف آلام العضلات.",
+  "respiratory disorder": "الربو اضطراب تنفسي شائع يجعل التنفس صعباً.",
+  "rise": "عادةً ما ترتفع زيارات المستشفى خلال موسم الحساسية.",
+  "sample": "اختبرت الدراسة عينة من 300 مريض في المستشفى.",
+  "scenario": "استعد الأطباء لأسوأ سيناريو أثناء تفشي المرض.",
+  "search": "أحتاج إلى البحث عبر الإنترنت عن أبحاث حديثة حول القلب.",
+  "search engine": "جوجل هو محرك البحث الأكثر استخداماً في العالم.",
+  "search operator": "استخدم معامل البحث AND لتضييق نتائجك عبر الإنترنت.",
+  "secondary research": "قراءة الكتب والمقالات المنشورة يُسمى البحث الثانوي.",
+  "sensor": "تحتوي الساعة الذكية على حساس يفحص نبضك.",
+  "separation": "يتضمن انقسام الخلية انفصال الكروموسومات.",
+  "software": "ثبّتت العيادة برمجيات جديدة لإدارة المواعيد.",
+  "soothing": "للعسل والشاي الدافئ تأثير مهدئ على التهاب الحلق.",
+  "statistical": "وجد الباحثون رابطاً إحصائياً واضحاً بين التدخين والسرطان.",
+  "statistics": "تُظهر الإحصاءات الصحية أن الناس يعيشون أعماراً أطول اليوم.",
+  "steadily": "تحسّنت صحة المريض باطراد بعد العملية.",
+  "substance": "الماء مادة أساسية لجميع الكائنات الحية.",
+  "sync": "يمكنك مزامنة تقويم هاتفك مع حاسوبك المحمول.",
+  "telemedicine": "يتيح الطب عن بعد للمرضى التحدث مع الأطباء عبر مكالمة فيديو.",
+  "therapeutic": "السباحة تمرين علاجي رائع لآلام الظهر.",
+  "toxic": "أبقِ منتجات التنظيف السامة بعيداً عن الأطفال الصغار.",
+  "toxicology": "تفحص اختبارات علم السموم ما إذا كان الشخص قد تعرض للتسمم.",
+  "transmission": "ارتداء الكمامة يقلل من انتقال الفيروسات المحمولة جواً.",
+  "treatment": "الراحة والسوائل هما أفضل علاج لنزلات البرد الشائعة.",
+  "URL": "اكتب رابط الموقع في شريط العنوان في الأعلى.",
+  "username": "أدخل اسم المستخدم الطلابي لفتح بريدك الجامعي.",
+  "variation": "هناك تفاوت واسع في النظام الغذائي بين مختلف الدول.",
+  "virus": "تُسبب نزلة البرد الشائعة بسبب فيروس خفيف.",
+  "VLE": "يرفع أستاذنا جميع شرائح المحاضرات إلى بيئة التعلم الافتراضية بالجامعة.",
+  "webpage": "تشرح صفحة الإنترنت هذه أعراض الحساسية الموسمية."
+};
+
+    function posToAr(pos) {
+      const map = {
+        "noun": "اسم",
+        "verb": "فعل",
+        "adjective": "صفة",
+        "adverb": "حال",
+        "phrase": "عبارة",
+        "verb / noun": "فعل / اسم",
+        "noun / verb": "اسم / فعل",
+        "noun / adjective": "اسم / صفة",
+        "adjective / noun": "صفة / اسم"
+      };
+      return map[pos] || pos;
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let tags = {};
+    try {
+      tags = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      tags = {};
+    }
+
+    let queue = WORDS.map((_, i) => i);
+    let idx = 0;
+
+    const homeScreen = document.getElementById("homeScreen");
+    const deckScreen = document.getElementById("deckScreen");
+    const reviewScreen = document.getElementById("reviewScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const slideCard = document.getElementById("slideCard");
+
+    function saveTags() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tags));
+      } catch (e) {}
+      updateStats();
+    }
+
+    function updateStats() {
+      const mastered = WORDS.filter((_, i) => tags[i] === "mastered").length;
+      const review = WORDS.filter((_, i) => tags[i] === "needs_review").length;
+      document.getElementById("reviewCount").textContent = review;
+      document.getElementById("totalCount").textContent = WORDS.length;
+      document.getElementById("masteredCount").textContent = mastered;
+      document.getElementById("reviewStatCount").textContent = review;
+    }
+
+    function showScreen(name) {
+      homeScreen.classList.toggle("hidden", name !== "home");
+      deckScreen.classList.toggle("hidden", name !== "deck");
+      reviewScreen.classList.toggle("hidden", name !== "review");
+      quizScreen.classList.toggle("hidden", name !== "quiz");
+      if (name === "review") renderReviewList();
+    }
+
+    function renderSlide() {
+      if (!queue.length) return;
+      const pos = idx % queue.length;
+      const wordIdx = queue[pos];
+      const item = WORDS[wordIdx];
+      slideCard.classList.remove("revealed");
+      slideCard.style.transform = "";
+      document.getElementById("posBadge").textContent = `${item.pos} · ${posToAr(item.pos)}`;
+      document.getElementById("iconBox").innerHTML = SVG_ICONS[item.icon] || SVG_ICONS.med;
+      document.getElementById("wordTitle").textContent = item.front;
+      document.getElementById("meaningAr").textContent = `${item.back} — ${posToAr(item.pos)}`;
+      document.getElementById("exampleEn").textContent = `“${item.exEn}”`;
+      document.getElementById("exampleAr").textContent = EXAMPLE_AR[item.front] || "";
+      document.getElementById("progressText").textContent = `شريحة ${pos + 1} من ${queue.length}`;
+      document.getElementById("deckProgressBar").style.width = `${((pos + 1) / queue.length) * 100}%`;
+      const tag = tags[wordIdx];
+      document.getElementById("statusText").textContent = tag === "mastered" ? "متقن ✓" : tag === "needs_review" ? "يحتاج مراجعة" : "غير مصنّف";
+    }
+
+    function markCurrent(tag) {
+      const wordIdx = queue[idx % queue.length];
+      tags[wordIdx] = tag;
+      saveTags();
+      idx = (idx + 1) % queue.length;
+      renderSlide();
+    }
+
+    function startDeck(indices) {
+      queue = indices.length ? indices : WORDS.map((_, i) => i);
+      idx = 0;
+      showScreen("deck");
+      renderSlide();
+    }
+
+    function renderReviewList() {
+      const items = WORDS.map((w, i) => ({ ...w, i })).filter(w => tags[w.i] === "needs_review");
+      const el = document.getElementById("reviewList");
+      if (!items.length) {
+        el.innerHTML = "<p style='color:var(--muted); text-align:center;'>لا توجد كلمات في قائمة المراجعة حالياً.</p>";
+        return;
+      }
+      el.innerHTML = items.map(w => `
+        <div class="review-item">
+          <div>
+            <strong>${w.front}</strong> <span class="pos-badge">${w.pos}</span>
+            <div style="color:var(--muted); font-size:13px; margin-top:4px;">${w.back} — ${posToAr(w.pos)}</div>
+            <div class="review-ex">“${w.exEn}”</div>
+            <div class="example-ar">${EXAMPLE_AR[w.front] || ""}</div>
+          </div>
+          <button onclick="removeFromReview(${w.i})" class="ok">إتقان</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeFromReview = function(i) {
+      tags[i] = "mastered";
+      saveTags();
+      renderReviewList();
+    };
+
+    let quizQueue = [], quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+    function startQuiz() {
+      quizQueue = shuffleArray(WORDS.map((_, i) => i)).slice(0, Math.min(25, WORDS.length));
+      quizIdx = 0;
+      quizScore = 0;
+      document.getElementById("quizBody").classList.remove("hidden");
+      document.getElementById("quizResult").classList.add("hidden");
+      showScreen("quiz");
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      document.getElementById("quizNextBtn").classList.add("hidden");
+      const currentWordIdx = quizQueue[quizIdx];
+      const item = WORDS[currentWordIdx];
+      document.getElementById("quizProgress").textContent = `سؤال ${quizIdx + 1} من ${quizQueue.length}`;
+      document.getElementById("quizScore").textContent = `النتيجة: ${quizScore}`;
+      document.getElementById("quizProgressBar").style.width = `${((quizIdx + 1) / quizQueue.length) * 100}%`;
+      document.getElementById("quizWord").textContent = item.front;
+      document.getElementById("quizPos").textContent = item.pos;
+
+      const others = shuffleArray(WORDS.map((_, i) => i).filter(i => i !== currentWordIdx)).slice(0, 3);
+      const opts = shuffleArray([currentWordIdx, ...others]);
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+      opts.forEach(optIdx => {
+        const btn = document.createElement("button");
+        btn.className = "quiz-opt";
+        btn.textContent = WORDS[optIdx].back;
+        btn.addEventListener("click", () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          box.querySelectorAll("button").forEach(b => {
+            b.disabled = true;
+            if (b.textContent === item.back) b.classList.add("correct");
+          });
+          if (optIdx === currentWordIdx) {
+            quizScore++;
+            document.getElementById("quizScore").textContent = `النتيجة: ${quizScore}`;
+          } else {
+            btn.classList.add("wrong");
+          }
+          const nextBtn = document.getElementById("quizNextBtn");
+          nextBtn.classList.remove("hidden");
+          nextBtn.textContent = (quizIdx + 1 < quizQueue.length) ? "السؤال التالي" : "عرض النتيجة";
+        });
+        box.appendChild(btn);
+      });
+    }
+
+    document.getElementById("quizNextBtn").addEventListener("click", () => {
+      quizIdx++;
+      if (quizIdx < quizQueue.length) {
+        renderQuizQuestion();
+      } else {
+        document.getElementById("quizBody").classList.add("hidden");
+        document.getElementById("quizResult").classList.remove("hidden");
+        document.getElementById("quizResultTitle").textContent = `النتيجة: ${quizScore} من ${quizQueue.length}`;
+        document.getElementById("quizResultSub").textContent = "يمكنك إعادة الكويز بترتيب عشوائي جديد بدون تكرار.";
+      }
+    });
+
+    slideCard.addEventListener("click", () => slideCard.classList.toggle("revealed"));
+    document.getElementById("nextSlideBtn").addEventListener("click", () => { idx = (idx + 1) % queue.length; renderSlide(); });
+    document.getElementById("prevSlideBtn").addEventListener("click", () => { idx = (idx - 1 + queue.length) % queue.length; renderSlide(); });
+    document.getElementById("masteredBtn").addEventListener("click", () => markCurrent("mastered"));
+    document.getElementById("needsReviewBtn").addEventListener("click", () => markCurrent("needs_review"));
+    document.getElementById("homeBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("reviewTabBtn").addEventListener("click", () => showScreen("review"));
+    document.getElementById("quizTabBtn").addEventListener("click", startQuiz);
+    document.getElementById("startQuizBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizRestartBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizAgainBtn").addEventListener("click", startQuiz);
+    document.getElementById("quizBackHomeBtn").addEventListener("click", () => showScreen("home"));
+    document.getElementById("startOrdered").addEventListener("click", () => startDeck(WORDS.map((_, i) => i)));
+    document.getElementById("orderBtn").addEventListener("click", () => startDeck(WORDS.map((_, i) => i)));
+    document.getElementById("startRandom").addEventListener("click", () => startDeck(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("shuffleBtn").addEventListener("click", () => startDeck(shuffleArray(WORDS.map((_, i) => i))));
+    document.getElementById("practiceReviewBtn").addEventListener("click", () => {
+      const arr = WORDS.map((_, i) => i).filter(i => tags[i] === "needs_review");
+      startDeck(arr);
+    });
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (!confirm("إعادة ضبط كاملة؟ سيتم مسح جميع علامات الإتقان والمراجعة.")) return;
+      tags = {};
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      queue = WORDS.map((_, i) => i);
+      idx = 0;
+      updateStats();
+      if (!deckScreen.classList.contains("hidden")) renderSlide();
+      if (!reviewScreen.classList.contains("hidden")) renderReviewList();
+    });
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    });
+
+    let startX = 0, currentX = 0, dragging = false;
+    slideCard.addEventListener("pointerdown", e => { dragging = true; startX = e.clientX; slideCard.setPointerCapture(e.pointerId); });
+    slideCard.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      currentX = e.clientX - startX;
+      slideCard.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.025}deg)`;
+    });
+    slideCard.addEventListener("pointerup", () => {
+      if (!dragging) return;
+      dragging = false;
+      if (currentX > 85) markCurrent("mastered");
+      else if (currentX < -85) markCurrent("needs_review");
+      else slideCard.style.transform = "";
+      currentX = 0;
+    });
+
+    updateStats();
+    showScreen("home");
+  </script>
+</body>
+</html>
